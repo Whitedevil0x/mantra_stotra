@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+
+{% block title %}Feedback Form{% endblock %}
+
+{% block content %}
+
+<h2>Send us feedback</h2>
+
+<!-- Flash messages -->
+{% with messages = get_flashed_messages() %}
+  {% if messages %}
+    <div style="color:red; margin-bottom:15px;">
+      {% for msg in messages %}
+        <p>{{ msg }}</p>
+      {% endfor %}
+    </div>
+  {% endif %}
+{% endwith %}
+
+<!-- Admin Button -->
+<div style="margin-bottom:20px;">
+<a href="/admin">
+<button type="button">Admin Panel</button>
+</a>
+</div>
+
+<!-- Feedback Form -->
+<form method="POST" action="/feedback">
+
+<label for="username">Name</label><br>
+<input type="text" id="username" name="username" placeholder="Enter your name" required>
+
+<br><br>
+
+<label for="mail">Email</label><br>
+<input type="email" id="mail" name="mail" placeholder="Enter your email" required>
+
+<br><br>
+
+<label for="message">Message</label><br>
+<textarea id="message" name="message" rows="4" placeholder="Enter your feedback" required></textarea>
+
+<br><br>
+
+<button type="submit">Submit Feedback</button>
+
+</form>
+
+{% endblock %}

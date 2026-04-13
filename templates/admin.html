@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Admin Page</title>
+</head>
+<body>
+
+<h2>Feedback Admin Panel</h2>
+
+{% if data %}
+<table border="1">
+
+<tr>
+<th>ID</th>
+<th>Username</th>
+<th>Email</th>
+<th>Message</th>
+<th>Action</th>
+</tr>
+
+{% for item in data %}
+
+<tr>
+<td>{{ item.id }}</td>
+<td>{{ item.username }}</td>
+<td>{{ item.mail }}</td>
+<td>{{ item.message }}</td>
+
+<td>
+<a href="/edit/{{item.id}}">Edit</a>
+<a href="/delete/{{item.id}}">Delete</a>
+</td>
+
+
+
+</tr>
+
+{% endfor %}
+
+</table>
+
+{% else %}
+
+<p>No feedback available</p>
+
+{% endif %}
+
+
+<h2>Admin Dashboard</h2>
+
+<a href="/logout">
+<button style="float:right;">Logout</button>
+</a>
+</body>
+</html>

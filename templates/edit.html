@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Edit Feedback</title>
+</head>
+<body>
+
+<h2>Edit Feedback</h2>
+
+<form method="POST">
+
+<label>Name</label><br>
+<input type="text" name="username" value="{{data.username}}" required><br><br>
+
+<label>Email</label><br>
+<input type="email" name="mail" value="{{data.mail}}" required><br><br>
+
+<label>Message</label><br>
+<textarea name="message" required>{{data.message}}</textarea><br><br>
+
+<button type="submit">Update</button>
+
+</form>
+
+</body>
+</html>
